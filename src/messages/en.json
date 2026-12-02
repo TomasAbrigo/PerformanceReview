@@ -30,7 +30,8 @@
       "cycles": "Create and open review cycles, choose participants and follow progress.",
       "goalsArea": "Each person's goals: progress, milestones, due dates and comments, filtered by cycle, status and team.",
       "assessmentsArea": "The questions and answers of each cycle: self-assessment and manager review, next to the goals of the period.",
-      "goalsInsights": "Goal completion next to each person's retention and engagement."
+      "goalsInsights": "Goal completion next to each person's retention and engagement.",
+      "adminAccess": "Who may enter the app (allowlist)."
     },
     "greeting": {
       "hr": "Good morning, People team",
@@ -2660,5 +2661,25 @@
     "consumo": "Responsible consumption",
     "educacion": "Education",
     "movilidad": "Sustainable mobility"
+  },
+  "AdminAccess": {
+    "nav": "Admin Access",
+    "title": "Admin Access",
+    "description": "Who may enter the app. The data is sensitive: outside People (HR), nobody sees it until their access is enabled here. Every change is logged.",
+    "search": "Filter people",
+    "direction": "Direction (role, no person)",
+    "people": "People",
+    "granted": "Enabled",
+    "grant": "Enable",
+    "revoke": "Block",
+    "summary": "{granted} of {total} people enabled",
+    "noMatch": "No person matches the search.",
+    "error": "The change could not be saved.",
+    "peopleAlways": "People (HR) always has access.",
+    "blocked": "Blocked",
+    "blockedScreen": {
+      "title": "Access blocked",
+      "description": "This app holds confidential information and your access is not enabled. If you need it, ask People (HR)."
+    }
   }
 }

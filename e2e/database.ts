@@ -40,3 +40,25 @@ export async function prepareDatabase(
     stdio: "inherit",
   });
 }
+
+/**
+ * Admin Access (#148) is an allowlist: outside People nobody enters until
+ * granted. The specs act as managers, employees and Direction to test what
+ * each role sees, so the e2e database grants every person (and Direction);
+ * e2e/admin-access.spec.ts revokes one to see the block. Idempotent, and
+ * cheap enough to call again after a spec creates people.
+ */
+export async function grantEveryone(
+  databaseUrl: string = e2eDatabaseUrl(),
+): Promise<void> {
+  assertLocalDatabase(databaseUrl);
+  const sql = postgres(databaseUrl, { max: 1, onnotice: () => {} });
+  try {
+    await sql`insert into app_access_person (person_id)
+      select id from person on conflict do nothing`;
+    await sql`insert into app_access_role (role)
+      values ('direction') on conflict do nothing`;
+  } finally {
+    await sql.end();
+  }
+}

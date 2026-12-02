@@ -2,7 +2,7 @@
 
 import { db } from "@/db/client";
 import { actionResult } from "@/lib/action-result";
-import { getActor } from "@/modules/actor/server";
+import { enteringActor } from "@/modules/access/server";
 import {
   addMilestone,
   createGoal,
@@ -20,34 +20,38 @@ import {
  */
 
 export async function createGoalAction(input: unknown) {
-  const actor = await getActor();
-  return actionResult(async () => createGoal(db, actor, input));
+  return actionResult(async () => createGoal(db, await enteringActor(), input));
 }
 
 export async function updateGoalAction(goalId: string, input: unknown) {
-  const actor = await getActor();
-  return actionResult(() => updateGoal(db, actor, goalId, input));
+  return actionResult(async () =>
+    updateGoal(db, await enteringActor(), goalId, input),
+  );
 }
 
 export async function setProgressAction(goalId: string, percent: unknown) {
-  const actor = await getActor();
-  return actionResult(() => setProgress(db, actor, goalId, percent));
+  return actionResult(async () =>
+    setProgress(db, await enteringActor(), goalId, percent),
+  );
 }
 
 export async function setStatusAction(goalId: string, status: unknown) {
-  const actor = await getActor();
-  return actionResult(() => setStatus(db, actor, goalId, status));
+  return actionResult(async () =>
+    setStatus(db, await enteringActor(), goalId, status),
+  );
 }
 
 export async function addMilestoneAction(goalId: string, title: string) {
-  const actor = await getActor();
-  return actionResult(async () => addMilestone(db, actor, goalId, { title }));
+  return actionResult(async () =>
+    addMilestone(db, await enteringActor(), goalId, { title }),
+  );
 }
 
 export async function setMilestoneDoneAction(
   milestoneId: string,
   done: boolean,
 ) {
-  const actor = await getActor();
-  return actionResult(() => setMilestoneDone(db, actor, milestoneId, done));
+  return actionResult(async () =>
+    setMilestoneDone(db, await enteringActor(), milestoneId, done),
+  );
 }

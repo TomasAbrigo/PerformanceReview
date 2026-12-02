@@ -10,6 +10,7 @@ import {
   MessageSquareText,
   RefreshCw,
   ShieldCheck,
+  ShieldUser,
   SlidersHorizontal,
   Target,
   Upload,
@@ -36,6 +37,7 @@ const ICONS = {
   dataQuality: ShieldCheck,
   insightsSettings: SlidersHorizontal,
   cycles: RefreshCw,
+  adminAccess: ShieldUser,
 } satisfies Record<NavIconKey, React.ComponentType<LucideProps>>;
 
 /** Thin line icon of a section (brand: simple, white on dark, teal on light). */

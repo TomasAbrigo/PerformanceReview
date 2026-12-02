@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { e2eDatabaseUrl, prepareDatabase } from "./database";
+import { e2eDatabaseUrl, grantEveryone, prepareDatabase } from "./database";
 
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 
@@ -63,6 +63,7 @@ export default async function globalSetup() {
   if (rerun.status !== 0) throw new Error(`re-run failed:\n${rerun.stdout}`);
   process.stdout.write(rerun.stdout);
   process.env.E2E_RUN_OK = runIdOf(rerun.stdout, "employee");
+  await grantEveryone(databaseUrl);
 
   const broken = mkdtempSync(path.join(tmpdir(), "e2e-broken-"));
   try {

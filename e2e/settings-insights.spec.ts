@@ -58,12 +58,16 @@ const peopleOnly = [
   ["/es/imports/runs", /Corridas de importación/],
   ["/es/imports/identity", /Cola de identidad/],
   ["/es/data-quality", /Calidad de datos/],
+  ["/es/settings/access", /Admin Access/],
 ] as const;
 
-for (const [role, shown] of [
-  ["Manager", "Sin persona"],
-  ["Empleado", "Sin persona"],
-  ["Dirección", "Dirección"],
+// Without a person a manager or an employee is not on the Admin Access
+// allowlist (#148): the whole app is "Acceso bloqueado". Direction is
+// enabled in the e2e database, so it reaches the screen and gets "Sin acceso".
+for (const [role, shown, heading] of [
+  ["Manager", "Sin persona", "Acceso bloqueado"],
+  ["Empleado", "Sin persona", "Acceso bloqueado"],
+  ["Dirección", "Dirección", "Sin acceso"],
 ] as const) {
   test(`${role} gets "Sin acceso" on the People-only screens`, async ({
     page,
@@ -73,7 +77,7 @@ for (const [role, shown] of [
     for (const [url] of peopleOnly) {
       await page.goto(url);
       await expect(
-        page.getByRole("heading", { name: "Sin acceso" }),
+        page.getByRole("heading", { name: heading }),
         url,
       ).toBeVisible();
     }

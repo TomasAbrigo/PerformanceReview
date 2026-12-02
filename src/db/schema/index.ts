@@ -18,3 +18,4 @@ export * from "./app-setting";
 export * from "./likert";
 export * from "./org-attributes";
 export * from "./engagement";
+export * from "./app-access";

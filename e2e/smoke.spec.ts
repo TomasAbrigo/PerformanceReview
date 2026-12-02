@@ -33,6 +33,7 @@ const DATA = [
   "Calidad de datos",
   "Ciclos",
   "Configuración",
+  "Admin Access",
 ];
 
 test("home navigation puts Objetivos and Evaluaciones first, then the Análisis and the Administración", async ({
@@ -53,7 +54,7 @@ test("home navigation puts Objetivos and Evaluaciones first, then the Análisis 
     ...DATA,
   ]);
   // A compact directory: each link carries its description as its title.
-  await expect(nav.getByRole("listitem")).toHaveCount(16);
+  await expect(nav.getByRole("listitem")).toHaveCount(17);
   await expect(nav.getByRole("link", { name: "Resumen" })).toHaveAttribute(
     "title",
     /Completitud, retención, compromiso/,

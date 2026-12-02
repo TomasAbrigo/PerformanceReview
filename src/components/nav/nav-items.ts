@@ -19,7 +19,8 @@ export type NavIcon =
   | "identity"
   | "dataQuality"
   | "insightsSettings"
-  | "cycles";
+  | "cycles"
+  | "adminAccess";
 
 export type NavItem = {
   key: NavIcon;
@@ -62,7 +63,8 @@ export type NavMessageKey =
   | "Identity.nav"
   | "DataQuality.nav"
   | "InsightsSettings.nav"
-  | "Cycles.nav";
+  | "Cycles.nav"
+  | "AdminAccess.nav";
 
 type Translate = (key: NavMessageKey) => string;
 
@@ -139,6 +141,7 @@ export function navGroups(t: Translate, actor: ActorContext): NavGroup[] {
         item("dataQuality", "/data-quality", "DataQuality.nav"),
         item("cycles", "/settings/cycles", "Cycles.nav"),
         item("insightsSettings", "/settings/insights", "InsightsSettings.nav"),
+        item("adminAccess", "/settings/access", "AdminAccess.nav"),
       ]),
     );
   }

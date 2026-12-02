@@ -9,7 +9,7 @@ import type {
 } from "@/components/qualitative/actions-types";
 import { db } from "@/db/client";
 import { DomainError } from "@/lib/domain-error";
-import { getActor } from "@/modules/actor/server";
+import { enteringActor } from "@/modules/access/server";
 import {
   correctLabel,
   createProvider,
@@ -28,7 +28,7 @@ const failure = (error: unknown) => {
 };
 
 const requireHr = async () => {
-  const actor = await getActor();
+  const actor = await enteringActor();
   if (actor.role !== "hr") throw new DomainError("forbidden");
   return actor;
 };
@@ -82,7 +82,7 @@ export async function correctLabelAction(
   input: CorrectPayload,
 ): Promise<CorrectOutcome> {
   try {
-    await correctLabel(db, await getActor(), answerId, input);
+    await correctLabel(db, await enteringActor(), answerId, input);
     refresh();
     return { ok: true };
   } catch (error) {

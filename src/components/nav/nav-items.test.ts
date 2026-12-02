@@ -26,6 +26,7 @@ describe("navGroups", () => {
       "/data-quality",
       "/settings/cycles",
       "/settings/insights",
+      "/settings/access",
     ]);
   });
 

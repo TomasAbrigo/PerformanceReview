@@ -53,6 +53,7 @@ export const RESET_TABLES = [
   "identity_match_issue",
   "source_identity",
   "employment",
+  "app_access_person",
   "person",
   "sync_state",
   "raw_record",
@@ -67,6 +68,7 @@ export const KEPT_TABLES = [
   "template_section",
   "question",
   "app_setting",
+  "app_access_role",
   "likert_mapping",
 ] as const;
 

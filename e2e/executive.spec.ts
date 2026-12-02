@@ -54,7 +54,8 @@ test("direction sees the masked view; an employee has no access", async ({
 
   await actAsRole(page, "Empleado", "Sin persona");
   await page.goto("/es/insights/executive");
-  await expect(page.getByText("Sin acceso.")).toBeVisible();
+  // Without a person, not on the Admin Access allowlist (#148).
+  await expect(page.getByTestId("access-blocked")).toBeVisible();
 });
 
 test("self-assessment report page renders", async ({ page }) => {

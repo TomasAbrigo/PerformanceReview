@@ -4,7 +4,7 @@ import { z } from "zod";
 import { db } from "@/db/client";
 import { actionResult } from "@/lib/action-result";
 import { parse } from "@/lib/domain-error";
-import { getActor } from "@/modules/actor/server";
+import { enteringActor } from "@/modules/access/server";
 import {
   CaptureError,
   saveDraft,
@@ -32,7 +32,7 @@ export async function saveDraftAction(
   answers: CaptureAnswer[],
 ) {
   return actionResult(async () => {
-    const actor = await getActor();
+    const actor = await enteringActor();
     await saveDraft(
       db,
       actor,
@@ -48,7 +48,7 @@ export async function saveDraftAction(
  */
 export async function shareAction(requestId: string) {
   return actionResult(async () => {
-    await share(db, await getActor(), String(requestId));
+    await share(db, await enteringActor(), String(requestId));
   });
 }
 
@@ -58,7 +58,7 @@ export async function submitAction(
   answers: CaptureAnswer[],
 ) {
   return actionResult(async () => {
-    const actor = await getActor();
+    const actor = await enteringActor();
     const id = String(requestId);
     await saveDraft(db, actor, id, parse(answersSchema, answers, CaptureError));
     await submit(db, actor, id);

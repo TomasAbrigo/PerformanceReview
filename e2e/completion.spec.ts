@@ -233,8 +233,7 @@ test("direction reads aggregates only; employees have no access", async ({
 
   await actAsRole(page, "Empleado", "Sin persona");
   await page.goto("/es/insights/completion");
-  await expect(
-    page.getByText("No tenés acceso a esta pantalla."),
-  ).toBeVisible();
+  // Without a person, not on the Admin Access allowlist (#148).
+  await expect(page.getByTestId("access-blocked")).toBeVisible();
   await expect(page.getByTestId("completion-group")).toHaveCount(0);
 });

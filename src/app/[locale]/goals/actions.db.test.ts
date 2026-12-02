@@ -9,7 +9,7 @@ import {
   vi,
 } from "vitest";
 import { closeDb, db } from "@/db/client";
-import { goal, goalMilestone } from "@/db/schema";
+import { appAccessPerson, goal, goalMilestone } from "@/db/schema";
 import {
   employmentIdOf,
   insertGoal,
@@ -58,6 +58,10 @@ beforeAll(async () => {
   const dora = await person("Dora Díaz", "3", bruno);
   const eli = await person("Eli Roca", "4", ana);
   ids = { ana, bruno, dora, eli };
+  // Admin Access (#148): the allowlist lets them in.
+  await db
+    .insert(appAccessPerson)
+    .values([ana, bruno, dora, eli].map((personId) => ({ personId })));
 });
 beforeEach(async () => {
   get.mockReset();
@@ -154,5 +158,12 @@ describe("goal server actions", () => {
       .from(goal)
       .where(eq(goal.title, "Del manager"));
     expect(row).toMatchObject({ personId: ids.dora, sourceSystem: "native" });
+  });
+  it("refuse somebody Admin Access has not enabled, even their own goal", async () => {
+    const fede = await person("Fede Paz", "5", ids.ana);
+    const fedeGoal = await insertGoal(fede, "Goal de Fede");
+    actAs("employee", fede);
+    const result = await actions.setProgressAction(fedeGoal, 50);
+    expect(result).toMatchObject({ ok: false, code: "forbidden" });
   });
 });

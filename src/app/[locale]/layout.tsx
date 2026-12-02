@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { AppGate } from "@/components/access/app-gate";
 import { ActorBar } from "@/components/actor/actor-bar";
 import { CycleMemory } from "@/components/cycle-memory";
 import { LocaleSwitcher } from "@/components/locale-switcher";
@@ -85,7 +86,9 @@ export default async function LocaleLayout({
                 {locale === "es" ? "Ir al contenido" : "Skip to content"}
               </a>
               <div id="main-content" className="min-w-0">
-                {children}
+                <Suspense fallback={null}>
+                  <AppGate>{children}</AppGate>
+                </Suspense>
               </div>
             </div>
           </div>

@@ -30,7 +30,8 @@
       "cycles": "Creá y abrí ciclos de evaluación, elegí participantes y seguí el avance.",
       "goalsArea": "Los objetivos de cada persona: progreso, hitos, vencimientos y comentarios, con filtros por ciclo, estado y equipo.",
       "assessmentsArea": "Las preguntas y respuestas de cada ciclo: autoevaluación y evaluación del manager, junto a los objetivos del período.",
-      "goalsInsights": "Cumplimiento de objetivos junto a la retención y el compromiso de cada persona."
+      "goalsInsights": "Cumplimiento de objetivos junto a la retención y el compromiso de cada persona.",
+      "adminAccess": "Quién puede entrar a la app (allowlist)."
     },
     "greeting": {
       "hr": "Buen día, equipo People",
@@ -2660,5 +2661,25 @@
     "consumo": "Consumo responsable",
     "educacion": "Educación",
     "movilidad": "Movilidad sostenible"
+  },
+  "AdminAccess": {
+    "nav": "Admin Access",
+    "title": "Admin Access",
+    "description": "Quién puede entrar a la app. La información es sensible: fuera de People (RR. HH.), nadie la ve hasta que se le habilite el acceso acá. Cada cambio queda registrado.",
+    "search": "Filtrar personas",
+    "direction": "Dirección (rol, sin persona)",
+    "people": "Personas",
+    "granted": "Habilitado",
+    "grant": "Habilitar",
+    "revoke": "Bloquear",
+    "summary": "{granted} de {total} personas habilitadas",
+    "noMatch": "Ninguna persona coincide con la búsqueda.",
+    "error": "No se pudo guardar el cambio.",
+    "peopleAlways": "People (RR. HH.) siempre tiene acceso.",
+    "blocked": "Bloqueado",
+    "blockedScreen": {
+      "title": "Acceso bloqueado",
+      "description": "Esta app tiene información confidencial y tu acceso no está habilitado. Si lo necesitás, pedíselo a People (RR. HH.)."
+    }
   }
 }
